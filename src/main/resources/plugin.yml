@@ -1,0 +1,15 @@
+name: skript-db
+version: '1.0.0'
+main: com.btk5h.skriptdb.SkriptDB
+api-version: '1.21'
+depend: [Skript]
+author: btk5h
+commands:
+  skript-db:
+    description: skript-db admin commands
+    permission: skriptdb.admin
+    aliases: [skdb]
+permissions:
+  skriptdb.admin:
+    description: Allows reloading skript-db configuration
+    default: op

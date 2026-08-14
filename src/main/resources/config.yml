@@ -1,0 +1,57 @@
+# =========================================================
+#             skript-db Configuration File
+# =========================================================
+
+# Default MariaDB Database Connection Settings
+database:
+  host: "127.0.0.1"
+  port: 3306
+  database: "minecraft"
+  username: "root"
+  password: ""
+  
+  # Advanced connection properties for MariaDB
+  parameters:
+    useSSL: false
+    autoReconnect: true
+    allowPublicKeyRetrieval: true
+    characterEncoding: "utf8mb4"
+    serverTimezone: "UTC"
+    tcpKeepAlive: true
+
+# HikariCP Connection Pool Settings (Optimized for instant query response)
+pool:
+  # Pool Name identifier
+  pool-name: "skript-db-pool"
+  
+  # Maximum number of active connections in the pool
+  maximum-pool-size: 10
+  
+  # Minimum number of idle connections kept pre-connected and ready
+  minimum-idle: 5
+  
+  # Maximum connection lifetime in milliseconds (30 minutes)
+  max-lifetime: 1800000
+  
+  # Maximum idle time in milliseconds (10 minutes)
+  idle-timeout: 600000
+  
+  # Maximum time to wait for a connection from the pool in milliseconds
+  connection-timeout: 5000
+  
+  # Validation timeout in milliseconds
+  validation-timeout: 3000
+  
+  # Startup timeout (1ms ensures server startup is not blocked if DB is not reachable immediately)
+  initialization-fail-timeout: 1
+
+# Additional Named Database Profiles (Optional)
+# You can define extra databases here and reference them with:
+# set {db} to database "auth"
+profiles: {}
+  # auth:
+  #   host: "127.0.0.1"
+  #   port: 3306
+  #   database: "auth_db"
+  #   username: "auth_user"
+  #   password: "secret_password"

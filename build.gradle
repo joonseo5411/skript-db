@@ -1,0 +1,49 @@
+plugins {
+    id 'java'
+    id 'com.gradleup.shadow' version '8.3.6'
+}
+
+group = 'com.btk5h.skript-db'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+compileJava {
+    options.encoding = 'UTF-8'
+}
+
+compileTestJava {
+    options.encoding = 'UTF-8'
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'papermc'
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+    maven {
+        name = 'skript'
+        url = 'https://repo.skriptlang.org/releases'
+    }
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT'
+    compileOnly 'com.github.SkriptLang:Skript:2.16.1'
+
+    implementation 'com.zaxxer:HikariCP:6.2.1'
+    implementation 'org.mariadb.jdbc:mariadb-java-client:3.5.1'
+}
+
+shadowJar {
+    archiveClassifier.set('')
+    relocate 'com.zaxxer.hikari', 'com.btk5h.skriptdb.hikari'
+    relocate 'org.mariadb.jdbc', 'com.btk5h.skriptdb.mariadb'
+}
+
+assemble.dependsOn shadowJar
